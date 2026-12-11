@@ -1,5 +1,5 @@
 /* Hallmark · shape: Two screens · genre: modern-minimal · theme: custom (by request: plain, Geist, no ornament) · job: hire · draw: manual (two-section brief given by the owner)
- * hero: Statement · nav: none · footer: none · imagery: none · signature: the name set at display scale with the links pinned to the fold
+ * hero: Statement · nav: none · footer: none · imagery: none · signature: the name set at display scale, every link in one row on the fold
  * axes: light/grotesk-sans/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H5 E4 S3 R5 V3 · weakest: S, a plain name page could belong to anyone; the specific thing is the sentence and the real resume, so type scale carries it and nothing decorative was added */
 /* Hallmark · dismissed 41 · the blue accent only tints the text selection and the focus ring, so no text sits on an accent surface */
@@ -92,7 +92,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 .hero h1 { max-width: 10ch; }
 .hero .lead { margin-top: var(--space-lg); }
-.hero-actions { margin-top: var(--space-md); }
 
 .hero-rule {
   border-top: var(--rule-hair) solid var(--color-rule);
@@ -106,7 +105,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   padding-block: var(--space-lg);
 }
 
-.links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 
 .links a:not(.icon-link),
 .hero-foot > a {
@@ -130,23 +129,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   transition: color var(--dur-micro) var(--ease-out);
 }
 
-.links { gap: 0; margin-left: calc(-1 * var(--space-sm)); }
-
-.text-link {
-  display: inline-block;
-  padding-block: var(--space-xs);
-  font-size: var(--text-lead);
-  font-weight: 500;
-  text-decoration-color: var(--color-field);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
-}
-
-.text-link:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
-}
+.links { column-gap: var(--space-xs); margin-left: calc(-1 * var(--space-sm)); }
+.links li:last-child { margin-left: var(--space-sm); }
 
 /* ------------------------------------------------------------- buttons */
 
@@ -223,6 +207,11 @@ textarea:disabled {
 .status[data-type="error"] { color: var(--color-error); }
 .status[data-type="success"] { color: var(--color-success); }
 .status[data-type="loading"] { color: var(--color-muted); }
+
+@media (max-width: 40rem) {
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 0; }
+  .links { flex-wrap: nowrap; }
+}
 
 @media (max-width: 60rem) {
   .contact { grid-template-columns: minmax(0, 1fr); align-content: center; }

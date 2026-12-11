@@ -14,11 +14,6 @@ export default function Home() {
         <div className="container hero-main">
           <h1 id="hero-title">Nilanjan Deb</h1>
           <p className="lead">Data engineer building scalable data platforms and AI-driven systems.</p>
-          <div className="hero-actions">
-            <a className="text-link" href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-          </div>
         </div>
         <div className="hero-rule">
           <div className="container hero-foot">
@@ -30,6 +25,11 @@ export default function Home() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              </li>
             </ul>
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </div>
