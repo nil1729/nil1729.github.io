@@ -15,7 +15,7 @@ export default function Home() {
           <h1 id="hero-title">Nilanjan Deb</h1>
           <p className="lead">Data engineer building scalable data platforms and AI-driven systems.</p>
           <div className="hero-actions">
-            <a className="button" href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
+            <a className="text-link" href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
               Resume
             </a>
           </div>

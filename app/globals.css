@@ -92,7 +92,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 .hero h1 { max-width: 10ch; }
 .hero .lead { margin-top: var(--space-lg); }
-.hero-actions { margin-top: var(--space-xl); }
+.hero-actions { margin-top: var(--space-md); }
 
 .hero-rule {
   border-top: var(--rule-hair) solid var(--color-rule);
@@ -131,6 +131,22 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 }
 
 .links { gap: 0; margin-left: calc(-1 * var(--space-sm)); }
+
+.text-link {
+  display: inline-block;
+  padding-block: var(--space-xs);
+  font-size: var(--text-lead);
+  font-weight: 500;
+  text-decoration-color: var(--color-field);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+
+.text-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
 
 /* ------------------------------------------------------------- buttons */
 
