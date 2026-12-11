@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GeistSans } from "geist/font/sans";
+import { Familjen_Grotesk, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
+
+const familjen = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-familjen", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nilanjandeb.com"),
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Nilanjan Deb",
   },
   description:
-    "Data Engineer & Software Developer at Harness, specializing in Big Data, Spark, Kafka, AI analytics, and distributed systems. BITS Pilani alumni.",
+    "Data engineer building scalable data platforms and AI-driven systems. Big Data, Spark, Kafka and distributed systems.",
   authors: [{ name: "Nilanjan Deb", url: "https://nilanjandeb.com" }],
   creator: "Nilanjan Deb",
   publisher: "Nilanjan Deb",
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://nilanjandeb.com",
-    siteName: "Nilanjan Deb Portfolio",
+    siteName: "Nilanjan Deb",
     title: "Nilanjan Deb - Data Engineer & Software Developer",
     description:
       "Experienced Data Engineer & Software Developer specializing in Big Data, AI-driven analytics, and scalable software solutions. Building the future with data.",
@@ -77,13 +80,8 @@ const jsonLd = {
       url: "https://nilanjandeb.com",
       email: siteConfig.email,
       image: "https://nilanjandeb.com/og-image.jpg",
-      description: "Data Engineer & Software Developer at Harness, specializing in Big Data, Apache Spark, Kafka, AI-driven analytics, and distributed systems. BITS Pilani alumni.",
+      description: "Data engineer building scalable data platforms and AI-driven systems. Big Data, Spark, Kafka and distributed systems.",
       jobTitle: "Data Engineer & Software Developer",
-      worksFor: {
-        "@type": "Organization",
-        name: "Harness",
-        url: "https://harness.io",
-      },
       alumniOf: {
         "@type": "EducationalOrganization",
         name: "BITS Pilani",
@@ -107,27 +105,22 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en'>
+    <html lang='en' className={`${familjen.variable} ${plex.variable}`}>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
         <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <link rel='manifest' href='/manifest.json' />
-        <meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
-        <meta name='theme-color' content='#0a0a0a' media='(prefers-color-scheme: dark)' />
+        <meta name='theme-color' content='#fbfcfe' media='(prefers-color-scheme: light)' />
+        <meta name='theme-color' content='#13161d' media='(prefers-color-scheme: dark)' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={GeistSans.variable}>
-        <div className='page'>
-          {children}
-          <footer>
-            <p>© {new Date().getFullYear()} Nilanjan Deb</p>
-          </footer>
-        </div>
+      <body>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>

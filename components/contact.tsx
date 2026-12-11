@@ -35,28 +35,29 @@ export default function Contact() {
 
   return (
     <form onSubmit={handleSubmit} aria-label="Contact">
-      <div className="field">
+      <div className="field-row">
         <label htmlFor="name">Name</label>
         <input id="name" name="name" required disabled={busy} autoComplete="name" />
       </div>
-      <div className="field">
+      <div className="field-row">
         <label htmlFor="email">Email</label>
         <input id="email" name="email" type="email" required disabled={busy} autoComplete="email" />
       </div>
-      <div className="field">
+      <div className="field-row">
         <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" required disabled={busy} rows={5} />
+        <textarea id="message" name="message" required disabled={busy} rows={6} />
       </div>
 
-      {status.type !== "idle" && (
-        <p className="status" data-type={status.type} role={status.type === "error" ? "alert" : "status"}>
-          {status.message}
-        </p>
-      )}
-
-      <button type="submit" disabled={busy}>
-        Send
-      </button>
+      <div className="form-foot">
+        <button type="submit" className="key key--primary" disabled={busy}>
+          {busy ? "Sending…" : "Send message"}
+        </button>
+        {status.type !== "idle" && (
+          <p className="status" data-type={status.type} role={status.type === "error" ? "alert" : "status"}>
+            {status.message}
+          </p>
+        )}
+      </div>
     </form>
   )
 }
