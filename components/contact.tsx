@@ -1,116 +1,62 @@
 "use client"
 
-import type React from "react"
 import { useState } from "react"
-import { Send, CheckCircle, AlertCircle } from "lucide-react"
-import { PenButton, PenField, SectionHead, Sheet, Underline } from "@/components/looseleaf/paper"
 
-interface FormData {
-  name: string
-  email: string
-  subject: string
-  message: string
-}
-
-interface FormStatus {
-  type: "idle" | "loading" | "success" | "error"
-  message: string
-}
+type Status = { type: "idle" | "loading" | "success" | "error"; message: string }
 
 export default function Contact() {
-  const [formData, setFormData] = useState<FormData>({ name: "", email: "", subject: "", message: "" })
-  const [status, setStatus] = useState<FormStatus>({ type: "idle", message: "" })
+  const [status, setStatus] = useState<Status>({ type: "idle", message: "" })
+  const busy = status.type === "loading"
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setStatus({ type: "loading", message: "Sending message..." })
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+    setStatus({ type: "loading", message: "Sending…" })
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(data),
       })
       const result = await response.json()
 
       if (response.ok) {
-        setStatus({ type: "success", message: result.message })
-        setFormData({ name: "", email: "", subject: "", message: "" })
+        setStatus({ type: "success", message: "Sent. Thanks, I'll reply soon." })
+        form.reset()
       } else {
-        setStatus({ type: "error", message: result.error || "Failed to send message" })
+        setStatus({ type: "error", message: result.error || "Could not send. Please try again." })
       }
-    } catch (error) {
+    } catch {
       setStatus({ type: "error", message: "Network error. Please try again." })
     }
   }
 
-  const busy = status.type === "loading"
-
   return (
-    <section id="contact" aria-labelledby="contact-title" className="px-6 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHead eyebrow="Contact" id="contact-title" className="mb-14">
-          Get In <Underline seed="h-contact">Touch</Underline>
-        </SectionHead>
-
-        <div className="max-w-2xl">
-            <Sheet stock="paper" seed="contact-form" still tape="both" rotate={0.5} index={5}>
-              <form onSubmit={handleSubmit} className="ll-form">
-                <div className="ll-form-row">
-                  <div>
-                    <label htmlFor="name">Name *</label>
-                    <PenField seed="f-name">
-                      <input id="name" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your name" required disabled={busy} autoComplete="name" />
-                    </PenField>
-                  </div>
-                  <div>
-                    <label htmlFor="email">Email *</label>
-                    <PenField seed="f-email">
-                      <input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="your.email@example.com" required disabled={busy} autoComplete="email" />
-                    </PenField>
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="subject">Subject *</label>
-                  <PenField seed="f-subject">
-                    <input id="subject" name="subject" value={formData.subject} onChange={handleInputChange} placeholder="What's this about?" required disabled={busy} />
-                  </PenField>
-                </div>
-                <div>
-                  <label htmlFor="message">Message *</label>
-                  <PenField seed="f-message" h={140}>
-                    <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} placeholder="Your message..." rows={5} required disabled={busy} />
-                  </PenField>
-                </div>
-
-                {status.type !== "idle" && (
-                  <p
-                    className="ll-status"
-                    data-type={status.type}
-                    role={status.type === "error" ? "alert" : "status"}
-                  >
-                    {status.type === "success" && <CheckCircle className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                    {status.type === "error" && <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                    {status.type === "loading" && <span className="ll-spinner" aria-hidden="true" />}
-                    <span>{status.message}</span>
-                  </p>
-                )}
-
-                <div>
-                  <PenButton type="submit" seed="btn-send" disabled={busy}>
-                    <Send aria-hidden="true" />
-                    {busy ? "Sending..." : "Send Message"}
-                  </PenButton>
-                </div>
-              </form>
-            </Sheet>
-        </div>
+    <form onSubmit={handleSubmit} aria-label="Contact">
+      <div className="field">
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" required disabled={busy} autoComplete="name" />
       </div>
-    </section>
+      <div className="field">
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" required disabled={busy} autoComplete="email" />
+      </div>
+      <div className="field">
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" required disabled={busy} rows={5} />
+      </div>
+
+      {status.type !== "idle" && (
+        <p className="status" data-type={status.type} role={status.type === "error" ? "alert" : "status"}>
+          {status.message}
+        </p>
+      )}
+
+      <button type="submit" disabled={busy}>
+        Send
+      </button>
+    </form>
   )
 }

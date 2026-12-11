@@ -4,17 +4,12 @@ import { siteConfig } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-import "@/components/looseleaf/looseleaf.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import Navigation from "@/components/navigation";
-import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nilanjandeb.com"),
   title: {
-    default: "Nilanjan Deb - Data Engineer & Software Developer | Portfolio",
+    default: "Nilanjan Deb",
     template: "%s | Nilanjan Deb",
   },
   description:
@@ -112,33 +107,27 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' suppressHydrationWarning className='scroll-smooth'>
+    <html lang='en'>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
         <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <link rel='manifest' href='/manifest.json' />
-        <meta name='theme-color' content='#a8c8bb' media='(prefers-color-scheme: light)' />
-        <meta name='theme-color' content='#1f2b27' media='(prefers-color-scheme: dark)' />
+        <meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
+        <meta name='theme-color' content='#0a0a0a' media='(prefers-color-scheme: dark)' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
-        <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem={true}
-          storageKey='nilanjan-theme'
-        >
-          <div className='ll'>
-            <Navigation />
-            {children}
-            <Footer />
-          </div>
-        </ThemeProvider>
+      <body className={GeistSans.variable}>
+        <div className='page'>
+          {children}
+          <footer>
+            <p>© {new Date().getFullYear()} Nilanjan Deb</p>
+          </footer>
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>

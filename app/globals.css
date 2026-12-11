@@ -1,231 +1,188 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  color-scheme: light dark;
 
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #666666;
+  --line: #8c8c8c;
+  --accent: #0070f3;
+  --on-fg: #ffffff;
+  --danger: #c2410c;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Line clamp utilities for text overflow */
-  .line-clamp-1 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-  }
-
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .line-clamp-3 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
+  --measure: 38rem;
+  --gutter: clamp(1.25rem, 5vw, 2rem);
 }
 
-@layer base {
+@media (prefers-color-scheme: dark) {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 38%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --bg: #0a0a0a;
+    --fg: #ededed;
+    --muted: #a1a1a1;
+    --line: #6b6b6b;
+    --accent: #3291ff;
+    --on-fg: #0a0a0a;
+    --danger: #fb923c;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* Custom animation for section transitions */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+html,
+body {
+  overflow-x: clip;
 }
 
-@keyframes fade-in-down {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fade-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Smooth scrolling for the entire page */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* Adjust based on your header height */
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Hover animations for cards */
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: min(var(--measure), 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 
-/* Enhanced button hover effects */
+main {
+  flex: 1;
+  padding-top: clamp(3rem, 12vh, 7rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 1.25rem 0 0;
+  max-width: 32rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+label {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  transition: border-color 0.12s;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 button {
-  transition: all 0.2s ease;
+  justify-self: start;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--fg);
+  border-radius: 4px;
+  background: var(--fg);
+  color: var(--on-fg);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
 }
 
-/* Smooth transitions for all interactive elements */
-a,
-button,
-.card {
-  transition: all 0.3s ease;
+button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--fg);
 }
 
-/* Theme transition animations */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
-/* Prevent transition on theme change for specific elements */
-.no-transition * {
-  transition: none !important;
+button:disabled {
+  cursor: not-allowed;
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--muted);
 }
 
-/* Enhanced theme toggle animations */
-.theme-toggle-icon {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.status {
+  margin: 0;
+  font-size: 0.9375rem;
 }
 
-/* Smooth backdrop blur transitions */
-.backdrop-blur-sm {
-  transition: backdrop-filter 0.3s ease;
+.status[data-type="error"] {
+  color: var(--danger);
 }
 
-/* Enhanced card transitions for theme changes */
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+.status[data-type="success"],
+.status[data-type="loading"] {
+  color: var(--muted);
 }
 
-/* Smooth gradient transitions */
-.bg-gradient-to-br {
-  transition: background 0.3s ease;
+footer {
+  padding: 4rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-/* Navigation background transitions */
-nav {
-  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+footer p {
+  margin: 0;
 }
 
-/* Button hover states with theme awareness */
-button:hover {
-  transition: all 0.2s ease;
-}
-
-/* Ensure icons transition smoothly */
-svg {
-  transition: color 0.3s ease, transform 0.3s ease;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

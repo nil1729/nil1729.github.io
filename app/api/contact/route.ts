@@ -4,7 +4,7 @@ import nodemailer from "nodemailer"
 interface ContactFormData {
   name: string
   email: string
-  subject: string
+  subject?: string
   message: string
 }
 
@@ -73,10 +73,11 @@ async function sendThroughNodeMailer(mailObj: any) {
 export async function POST(request: NextRequest) {
   try {
     const body: ContactFormData = await request.json()
-    const { name, email, subject, message } = body
+    const { name, email, message } = body
+    const subject = body.subject?.trim() || "Message from nilanjandeb.com"
 
     // Validate required fields
-    if (!name || !email || !subject || !message) {
+    if (!name || !email || !message) {
       return NextResponse.json({ error: "All fields are required" }, { status: 400 })
     }
 
