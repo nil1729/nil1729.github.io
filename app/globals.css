@@ -130,7 +130,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   transition: color var(--dur-micro) var(--ease-out);
 }
 
-.links { gap: 0; margin-left: -12px; }
+.links { gap: 0; margin-left: calc(-1 * var(--space-sm)); }
 
 /* ------------------------------------------------------------- buttons */
 
