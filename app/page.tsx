@@ -39,7 +39,7 @@ export default function Home() {
       <section id="contact" className="container contact" aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title">get in touch</h2>
-          <p className="lead">send a message and i&apos;ll reply by email.</p>
+          <p className="lead">send a message and i&rsquo;ll reply by email.</p>
         </div>
         <Contact />
       </section>

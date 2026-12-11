@@ -23,7 +23,7 @@ export default function Contact() {
       const result = await response.json()
 
       if (response.ok) {
-        setStatus({ type: "success", message: "sent. thanks, i'll reply soon." })
+        setStatus({ type: "success", message: "sent. thanks, i’ll reply soon." })
         form.reset()
       } else {
         setStatus({ type: "error", message: (result.error || "could not send. please try again.").toLowerCase() })
