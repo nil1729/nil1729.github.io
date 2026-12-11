@@ -1,12 +1,16 @@
 /* Hallmark · shape: Field hero + Contact · genre: modern-minimal · theme: Cobalt (deal 2/3, seed personal-portfolio-hero-data-1595·083b7724·2026-12-11·r0) · job: hire · draw: manual (two-section brief given by the owner)
- * hero: Field · nav: none · footer: one line · imagery: none (generated ASCII field) · signature: raw records resolving into ruled lanes, left to right
+ * hero: Field · nav: none · footer: none · imagery: none (generated ASCII field) · signature: raw records resolving into ruled lanes, left to right
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V3 · weakest: V, no log to differ from; structure is the plain Field hero + split form, so the field itself carries the specificity */
 /* Hallmark · waive 44c · the field canvas fills the hero screen edge to edge and the links row sits on the fold · the linter measures only the headline block, while the field carries the fill */
 /* Hallmark · waive 79 · the open area beside the headline is the field canvas of streams and the footer links are pinned to the fold · the data platforms field and the Contact link fill the screen, nothing is empty */
-/* Hallmark · dismissed 77 · the owner asked for exactly two sections, the hero and the contact form, plus a one-line footer */
+/* Hallmark · dismissed 77 · the owner asked for exactly two sections, the hero and the contact form */
 @import url("./tokens.css");
 @import url("./base.css");
+
+html {
+  scroll-padding-top: 0;
+}
 
 :root {
   --font-display: var(--font-familjen), system-ui, sans-serif;
@@ -172,7 +176,9 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--gap-columns);
-  padding-block: var(--section-gap-s);
+  align-items: center;
+  min-height: 100svh;
+  padding-block: var(--space-2xl);
 }
 
 .contact .lead {
@@ -218,7 +224,7 @@ textarea {
 }
 
 textarea {
-  min-height: 9rem;
+  min-height: clamp(6rem, 16vh, 9rem);
   resize: vertical;
 }
 
@@ -262,13 +268,6 @@ textarea:disabled {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-lg);
-}
-
-footer {
-  padding-block: var(--space-xl);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
 }
 
 @supports (corner-shape: bevel) {

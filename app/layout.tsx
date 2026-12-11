@@ -54,7 +54,6 @@ export const metadata: Metadata = {
     description:
       "Experienced Data Engineer & Software Developer specializing in Big Data, AI-driven analytics, and scalable software solutions.",
     images: ["/og-image.jpg"],
-    creator: "@nil1729",
   },
   alternates: {
     canonical: "https://nilanjandeb.com",
@@ -90,7 +89,6 @@ const jsonLd = {
       sameAs: [
         siteConfig.github,
         siteConfig.linkedin,
-        siteConfig.twitter,
       ],
     },
     {

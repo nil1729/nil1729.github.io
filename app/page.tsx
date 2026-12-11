@@ -5,7 +5,6 @@ import { siteConfig } from "@/lib/config"
 const links = [
   { href: siteConfig.github, label: "GitHub" },
   { href: siteConfig.linkedin, label: "LinkedIn" },
-  { href: siteConfig.twitter, label: "X" },
 ]
 
 export default function Home() {
@@ -49,12 +48,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <footer>
-        <div className="container">
-          <p>© {new Date().getFullYear()} Nilanjan Deb</p>
-        </div>
-      </footer>
     </>
   )
 }
