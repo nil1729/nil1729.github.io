@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Familjen_Grotesk, IBM_Plex_Sans } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-familjen", display: "swap" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nilanjandeb.com"),
@@ -103,14 +101,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' className={`${familjen.variable} ${plex.variable}`}>
+    <html lang='en' className={GeistSans.variable}>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
         <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <link rel='manifest' href='/manifest.json' />
-        <meta name='theme-color' content='#fbfcfe' media='(prefers-color-scheme: light)' />
-        <meta name='theme-color' content='#13161d' media='(prefers-color-scheme: dark)' />
+        <meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
+        <meta name='theme-color' content='#0a0a0a' media='(prefers-color-scheme: dark)' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <script
           type='application/ld+json'

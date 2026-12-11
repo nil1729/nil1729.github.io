@@ -4,8 +4,8 @@
   "description": "Portfolio of Nilanjan Deb - Data Engineer & Software Developer specializing in Big Data and AI",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfcfe",
-  "theme_color": "#13161d",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "/favicon-192.png",

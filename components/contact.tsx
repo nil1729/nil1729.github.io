@@ -49,7 +49,7 @@ export default function Contact() {
       </div>
 
       <div className="form-foot">
-        <button type="submit" className="key key--primary" disabled={busy}>
+        <button type="submit" className="button" disabled={busy}>
           {busy ? "Sending…" : "Send message"}
         </button>
         {status.type !== "idle" && (
