@@ -12,8 +12,8 @@ export default function Home() {
     <main>
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-main">
-          <h1 id="hero-title">Nilanjan Deb</h1>
-          <p className="lead">Data engineer building scalable data platforms and AI-driven systems.</p>
+          <h1 id="hero-title">nilanjan</h1>
+          <p className="lead">data engineer building scalable data platforms and ai-driven systems.</p>
         </div>
         <div className="hero-rule">
           <div className="container hero-foot">
@@ -27,7 +27,7 @@ export default function Home() {
               ))}
               <li>
                 <a href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
-                  Resume
+                  resume
                 </a>
               </li>
             </ul>
@@ -38,8 +38,8 @@ export default function Home() {
 
       <section id="contact" className="container contact" aria-labelledby="contact-title">
         <div>
-          <h2 id="contact-title">Get in touch</h2>
-          <p className="lead">Send a message and I&apos;ll reply by email.</p>
+          <h2 id="contact-title">get in touch</h2>
+          <p className="lead">send a message and i&apos;ll reply by email.</p>
         </div>
         <Contact />
       </section>
