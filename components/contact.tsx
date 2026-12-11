@@ -2,8 +2,7 @@
 
 import type React from "react"
 import { useState } from "react"
-import { Mail, Linkedin, Github, Phone, Send, CheckCircle, AlertCircle } from "lucide-react"
-import { siteConfig } from "@/lib/config"
+import { Send, CheckCircle, AlertCircle } from "lucide-react"
 import { PenButton, PenField, SectionHead, Sheet, Underline } from "@/components/looseleaf/paper"
 
 interface FormData {
@@ -17,13 +16,6 @@ interface FormStatus {
   type: "idle" | "loading" | "success" | "error"
   message: string
 }
-
-const channels = [
-  { Icon: Mail, label: "Email", text: siteConfig.email, href: `mailto:${siteConfig.email}`, external: false, rotate: -1.2 },
-  { Icon: Linkedin, label: "LinkedIn", text: "linkedin.com/in/nil1729", href: siteConfig.linkedin, external: true, rotate: 1 },
-  { Icon: Github, label: "GitHub", text: "github.com/nil1729", href: siteConfig.github, external: true, rotate: -0.8 },
-  { Icon: Phone, label: "Phone", text: siteConfig.phone.display, href: siteConfig.phone.href, external: false, rotate: 1.3 },
-]
 
 export default function Contact() {
   const [formData, setFormData] = useState<FormData>({ name: "", email: "", subject: "", message: "" })
@@ -66,44 +58,8 @@ export default function Contact() {
           Get In <Underline seed="h-contact">Touch</Underline>
         </SectionHead>
 
-        <div className="grid items-start gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h3 className="ll-card-title" style={{ fontSize: "1.5rem", color: "var(--ll-on-desk)" }}>
-              Let&apos;s Connect
-            </h3>
-            <p className="ll-lede mt-3">
-              I&apos;m always interested in discussing data engineering challenges, AI innovations, and opportunities to
-              build impactful solutions. Feel free to reach out!
-            </p>
-
-            <ul className="ll-slips">
-              {channels.map(({ Icon, label, text, href, external, rotate }, i) => (
-                <li key={label}>
-                  <Sheet stock="paper" seed={`slip-${label}`} rotate={rotate} index={i + 1}>
-                    <div className="ll-slip">
-                      <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                      <div>
-                        <p className="ll-slip-label">{label}</p>
-                        <a
-                          href={href}
-                          className="ll-link"
-                          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        >
-                          {text}
-                        </a>
-                      </div>
-                    </div>
-                  </Sheet>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-7">
+        <div className="max-w-2xl">
             <Sheet stock="paper" seed="contact-form" still tape="both" rotate={0.5} index={5}>
-              <h3 className="ll-card-title" style={{ fontSize: "1.5rem" }}>
-                Send a Message
-              </h3>
               <form onSubmit={handleSubmit} className="ll-form">
                 <div className="ll-form-row">
                   <div>
@@ -153,7 +109,6 @@ export default function Contact() {
                 </div>
               </form>
             </Sheet>
-          </div>
         </div>
       </div>
     </section>

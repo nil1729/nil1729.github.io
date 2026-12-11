@@ -19,33 +19,6 @@ export const metadata: Metadata = {
   },
   description:
     "Data Engineer & Software Developer at Harness, specializing in Big Data, Spark, Kafka, AI analytics, and distributed systems. BITS Pilani alumni.",
-  keywords: [
-    "Nilanjan Deb",
-    "Data Engineer",
-    "Software Developer",
-    "Big Data",
-    "Apache Spark",
-    "Kafka",
-    "Trino",
-    "Apache Iceberg",
-    "AI",
-    "Machine Learning",
-    "LLM",
-    "Full Stack Developer",
-    "React",
-    "Node.js",
-    "Python",
-    "Java",
-    "Harness",
-    "BITS Pilani",
-    "Data Pipeline",
-    "Real-time Streaming",
-    "ETL",
-    "Data Lake",
-    "System Design",
-    "Backend Developer",
-    "Portfolio",
-  ],
   authors: [{ name: "Nilanjan Deb", url: "https://nilanjandeb.com" }],
   creator: "Nilanjan Deb",
   publisher: "Nilanjan Deb",
@@ -88,9 +61,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://nilanjandeb.com",
   },
-  category: "Technology",
-  classification: "Portfolio Website",
-  other: {},
 };
 
 const jsonLd = {
@@ -124,18 +94,6 @@ const jsonLd = {
         name: "BITS Pilani",
         url: "https://www.bits-pilani.ac.in",
       },
-      knowsAbout: [
-        "Data Engineering",
-        "Big Data",
-        "Apache Spark",
-        "Apache Kafka",
-        "Apache Iceberg",
-        "Trino",
-        "Machine Learning",
-        "LLM Integration",
-        "Software Development",
-        "System Design",
-      ],
       sameAs: [
         siteConfig.github,
         siteConfig.linkedin,
@@ -166,13 +124,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              console.log('%c nil1729 ', 'background: #3b82f6; color: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; font-weight: bold;');
-            `,
-          }}
         />
       </head>
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
