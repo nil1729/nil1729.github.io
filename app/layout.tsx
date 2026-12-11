@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GeistSans } from "geist/font/sans";
+import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
 
+const rethink = Rethink_Sans({ subsets: ["latin"], variable: "--font-rethink", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nilanjandeb.com"),
@@ -101,7 +102,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' className={GeistSans.variable}>
+    <html lang='en' className={rethink.variable}>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
         <link rel='icon' href='/favicon.svg' type='image/svg+xml' />

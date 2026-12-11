@@ -1,4 +1,4 @@
-/* Hallmark · shape: Two screens · genre: modern-minimal · theme: custom (by request: plain, Geist, no ornament) · job: hire · draw: manual (two-section brief given by the owner)
+/* Hallmark · shape: Two screens · genre: modern-minimal · theme: custom (by request: plain, Rethink Sans, no ornament) · job: hire · draw: manual (two-section brief given by the owner)
  * hero: Statement · nav: none · footer: none · imagery: none · signature: the name set at display scale, every link in one row on the fold
  * axes: light/grotesk-sans/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H5 E4 S3 R5 V3 · weakest: S, a plain name page could belong to anyone; the specific thing is the sentence and the real resume, so type scale carries it and nothing decorative was added */
@@ -19,12 +19,12 @@
   --color-error: #c2410c;
   --color-success: #15803d;
 
-  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --font-body: var(--font-rethink), system-ui, sans-serif;
 
   --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
   --text-sm: 0.875rem; --text-md: 1rem; --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
   --text-display: clamp(3.5rem, 9vw + 0.5rem, 6rem); --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
-  --tracking-display: -0.04em;
+  --tracking-display: -0.03em;
   --container: 1200px; --gutter: 64px; --gap-columns: 64px;
   --radius: 6px; --rule-hair: 1px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms;
@@ -112,7 +112,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .hero-foot > a {
   display: inline-block;
   padding-block: var(--space-xs);
-  font-weight: 500;
+  font-weight: 400;
   text-decoration-color: var(--color-rule);
   transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
 }
@@ -145,7 +145,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   border-radius: var(--radius);
   background: var(--color-fg);
   color: var(--color-on-fg);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
@@ -176,7 +176,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 form { display: grid; gap: var(--space-lg); }
 .field-row { display: grid; gap: var(--space-xs); }
-label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+label { font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 
 input,
 textarea {
