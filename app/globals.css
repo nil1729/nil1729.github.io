@@ -108,7 +108,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 
-.links a,
+.links a:not(.icon-link),
 .hero-foot > a {
   display: inline-block;
   padding-block: var(--space-xs);
@@ -119,6 +119,18 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 .links a:hover,
 .hero-foot > a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+.icon-link {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fg);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.links { gap: 0; margin-left: -12px; }
 
 /* ------------------------------------------------------------- buttons */
 

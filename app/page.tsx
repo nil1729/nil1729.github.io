@@ -1,9 +1,10 @@
 import Contact from "@/components/contact"
+import { GithubIcon, LinkedinIcon } from "@/components/icons"
 import { siteConfig } from "@/lib/config"
 
 const links = [
-  { href: siteConfig.github, label: "GitHub" },
-  { href: siteConfig.linkedin, label: "LinkedIn" },
+  { href: siteConfig.github, label: "GitHub", Icon: GithubIcon },
+  { href: siteConfig.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
 ]
 
 export default function Home() {
@@ -22,15 +23,15 @@ export default function Home() {
         <div className="hero-rule">
           <div className="container hero-foot">
             <ul className="links">
-              {links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label}
+              {links.map(({ href, label, Icon }) => (
+                <li key={label}>
+                  <a className="icon-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    <Icon />
                   </a>
                 </li>
               ))}
             </ul>
-            <a href="#contact">Contact</a>
+            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </div>
         </div>
       </section>
